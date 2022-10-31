@@ -12,6 +12,8 @@ The server URL and the addon key has to be specified on the addon's settings pag
 
 Open the Omnom addon popup on any page you would like to bookmark, fill the metadata, then click on the `Save Bookmark` button.
 
+![Omnom extension popup](https://github.com/asciimoo/omnom/blob/master/static/docs/omnom_extension_popup.png?raw=true)
+
 All the fields are optional except the **title**, but more information you have about a bookmark the easier to find it later, so I recommend to add tags and notes to the bookmark.
 
 **Tags** are comma separated phrases, so add comma after a tag to be able to add other tags.
