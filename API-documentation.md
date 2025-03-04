@@ -3,23 +3,28 @@
 ## Endpoints
 
 - [Index `GET`](#index-get)
-- [Signup form `GET`](#signup-form-get)
+- [Signup `GET`](#signup-get)
 - [Signup processor `POST`](#signup-processor-post)
-- [Login form `GET`](#login-form-get)
+- [Login `GET`](#login-get)
 - [Login processor `POST`](#login-processor-post)
-- [Logout page `GET`](#logout-page-get)
-- [Public bookmark listing `GET`](#public-bookmark-listing-get)
-- [Snapshot view with details `GET`](#snapshot-view-with-details-get)
+- [Logout `GET`](#logout-get)
+- [Snapshots `GET`](#snapshots-get)
+- [Public bookmarks `GET`](#public-bookmarks-get)
+- [Snapshot `GET`](#snapshot-get)
+- [Download snapshot `GET`](#download-snapshot-get)
+- [Snapshot details `GET`](#snapshot-details-get)
 - [Add bookmark `POST`](#add-bookmark-post)
 - [Add resource `POST`](#add-resource-post)
 - [Check bookmark `GET`](#check-bookmark-get)
-- [View bookmark `GET`](#view-bookmark-get)
-- [API documentation `GET`](#api-documentation-get)
-- [Profile page `GET`](#profile-page-get)
+- [Bookmark `GET`](#bookmark-get)
+- [API `GET`](#api-get)
+- [Oauth `GET`](#oauth-get)
+- [Oauth verification `GET`](#oauth-verification-get)
+- [Profile `GET`](#profile-get)
 - [Profile page `POST`](#profile-page-post)
 - [Generate addon token `GET`](#generate-addon-token-get)
 - [Delete addon token `POST`](#delete-addon-token-post)
-- [View personal bookmarks `GET`](#view-personal-bookmarks-get)
+- [My bookmarks `GET`](#my-bookmarks-get)
 - [Edit bookmark `GET`](#edit-bookmark-get)
 - [Save bookmark `POST`](#save-bookmark-post)
 - [Delete snapshot `POST`](#delete-snapshot-post)
@@ -35,7 +40,7 @@ Landing page
 
 ---
 
-### Signup form `GET`
+### Signup `GET`
 
 `GET /signup`
 
@@ -58,7 +63,7 @@ Signup form processor
 
 ---
 
-### Login form `GET`
+### Login `GET`
 
 `GET /login`
 
@@ -80,7 +85,7 @@ Login form processor
 
 ---
 
-### Logout page `GET`
+### Logout `GET`
 
 `GET /logout`
 
@@ -88,11 +93,25 @@ Destroys user session
 
 ---
 
-### Public bookmark listing `GET`
+### Snapshots `GET`
+
+`GET /snapshots`
+
+Search in snapshots by URL
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**query**|`string`|`false`|Search term to filter snapshots|
+
+---
+
+### Public bookmarks `GET`
 
 `GET /bookmarks`
 
-Displays public bookmarks with optional filters
+List public bookmarks with optional filters
 
 #### Arguments
 
@@ -109,11 +128,11 @@ Displays public bookmarks with optional filters
 
 ---
 
-### Snapshot view with details `GET`
+### Snapshot `GET`
 
 `GET /snapshot`
 
-Displays bookmark snapshots with additional bookmark properties
+Displays snapshots details with additional bookmark properties
 
 #### Arguments
 
@@ -121,6 +140,34 @@ Displays bookmark snapshots with additional bookmark properties
 |----|----|--------|-----------|
 |**sid**|`string`|`true`|Snapshot key|
 |**bid**|`int`|`true`|Bookmark ID|
+
+---
+
+### Download snapshot `GET`
+
+`GET /download_snapshot`
+
+Download a self contained single file version of a snapshot
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**sid**|`string`|`true`|Snapshot key|
+
+---
+
+### Snapshot details `GET`
+
+`GET /snapshot_details`
+
+View snapshot details and resources
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**sid**|`string`|`true`|Snapshot key|
 
 ---
 
@@ -179,7 +226,7 @@ Checks if a bookmark is already exists
 
 ---
 
-### View bookmark `GET`
+### Bookmark `GET`
 
 `GET /bookmark`
 
@@ -193,7 +240,7 @@ Displays all details of a bookmark
 
 ---
 
-### API documentation `GET`
+### API `GET`
 
 `GET /api`
 
@@ -201,11 +248,33 @@ Displays API documentation (this page)
 
 ---
 
-### Profile page `GET`
+### Oauth `GET`
+
+`GET /oauth`
+
+Creates OAuth requests
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**provider**|`string`|`true`|Oauth provider name|
+
+---
+
+### Oauth verification `GET`
+
+`GET /oauth_redirect_handler`
+
+Verifies OAuth requests
+
+---
+
+### Profile `GET`
 
 `GET /profile`
 
-Displays the profile page
+Displays the user profile page
 
 #### Authentication required
 
@@ -247,7 +316,7 @@ Deletes an addon token
 
 ---
 
-### View personal bookmarks `GET`
+### My bookmarks `GET`
 
 `GET /my_bookmarks`
 
