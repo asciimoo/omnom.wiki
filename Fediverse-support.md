@@ -4,7 +4,7 @@ I'm happy to announce that [ActivityPub](https://en.wikipedia.org/wiki/ActivityP
 
 ## What does that mean?
 
-Omnom users can be followed from other Fediverse platforms like Mastodon, so nobody misses out important websites anymore.
+Omnom users can be followed from other Fediverse platforms like Mastodon, so nobody misses out on important websites anymore.
 
 ## What are the dependencies?
 
