@@ -9,6 +9,7 @@
 - [Login processor `POST`](#login-processor-post)
 - [Logout `GET`](#logout-get)
 - [Snapshots `GET`](#snapshots-get)
+- [User `GET`](#user-get)
 - [Public bookmarks `GET`](#public-bookmarks-get)
 - [Snapshot `GET`](#snapshot-get)
 - [Download snapshot `GET`](#download-snapshot-get)
@@ -20,10 +21,16 @@
 - [API `GET`](#api-get)
 - [Oauth `GET`](#oauth-get)
 - [Oauth verification `GET`](#oauth-verification-get)
+- [Check token `POST`](#check-token-post)
+- [ActivityPub inbox `POST`](#activitypub-inbox-post)
+- [ActivityPub outbox `GET`](#activitypub-outbox-get)
+- [ActivityPub webfinger `GET`](#activitypub-webfinger-get)
 - [Profile `GET`](#profile-get)
 - [Profile page `POST`](#profile-page-post)
 - [Generate addon token `GET`](#generate-addon-token-get)
 - [Delete addon token `POST`](#delete-addon-token-post)
+- [Create bookmark form `GET`](#create-bookmark-form-get)
+- [Create bookmark `POST`](#create-bookmark-post)
 - [My bookmarks `GET`](#my-bookmarks-get)
 - [Edit bookmark `GET`](#edit-bookmark-get)
 - [Save bookmark `POST`](#save-bookmark-post)
@@ -104,6 +111,14 @@ Search in snapshots by URL
 |Name|Type|Required|Description|
 |----|----|--------|-----------|
 |**query**|`string`|`false`|Search term to filter snapshots|
+
+---
+
+### User `GET`
+
+`GET /users/:username`
+
+User profile page
 
 ---
 
@@ -270,6 +285,56 @@ Verifies OAuth requests
 
 ---
 
+### Check token `POST`
+
+`POST /check_token`
+
+Verifies addon tokens
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**token**|`string`|`true`|Addon token|
+
+---
+
+### ActivityPub inbox `POST`
+
+`POST /inbox/:username`
+
+Inbox for ActivityPub messages
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**message**|`JSON`|`true`|ActivityPub message|
+
+---
+
+### ActivityPub outbox `GET`
+
+`GET /outbox/:username`
+
+Outbox of ActivityPub messages
+
+---
+
+### ActivityPub webfinger `GET`
+
+`GET /.well-known/webfinger`
+
+Webfinger response for ActivityPub
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**resource**|`string`|`true`|ActivityPub resource|
+
+---
+
 ### Profile `GET`
 
 `GET /profile`
@@ -313,6 +378,35 @@ Deletes an addon token
 |Name|Type|Required|Description|
 |----|----|--------|-----------|
 |**id**|`int`|`true`|Token ID|
+
+---
+
+### Create bookmark form `GET`
+
+`GET /create_bookmark`
+
+Show create bookmark form
+
+#### Authentication required
+
+---
+
+### Create bookmark `POST`
+
+`POST /create_bookmark`
+
+Create new bookmark from webapp
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**url**|`string`|`true`|URL of the bookmark|
+|**title**|`string`|`true`|Title of the bookmark|
+|**notes**|`string`|`false`|Bookmark notes|
+|**public**|`boolean`|`false`|Bookmark is publicly accessible|
 
 ---
 
