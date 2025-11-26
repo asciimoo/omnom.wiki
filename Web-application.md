@@ -15,14 +15,19 @@ Usage:
   omnom [command]
 
 Available Commands:
-  completion           Generate the autocompletion script for the specified shell
+  create-bookmark      create new bookmark
+  create-config        create default configuration file
   create-token         create new login/addon token for a user
   create-user          create new user
+  diff-html            diff-html FILE1 FILE2
   generate-api-docs-md Generate Markdown API documentation
   help                 Help about any command
   listen               start server
   set-token            set new login/addon token for a user
+  show-unread          show unread details
   show-user            show user details
+  update-feeds         update RSS/Atom feeds
+  validate-html        validate-html FILE
 
 Flags:
       --config string   config file (default is config.yml) (default "config.yml")
@@ -36,30 +41,4 @@ Use "omnom [command] --help" for more information about a command.
 
 ## Configuration
 
-Configure Omnom by editing [config.yml](https://github.com/asciimoo/omnom/blob/master/config.yml) configuration file.
-
-Currently available configuration options:
-
- - Application
-   - `debug`: debug mode (default: `true`)
-   - `bookmarks_per_page`: how many bookmarks are displayed on one page (default: `20`)
-   - `disable_signup`: restrict user creation to command line (default: `false`)
- - Server
-   - `address`: listening address (default: `"127.0.0.1:7331"`)
-   - `base_url`: custom base url (default: `""`)
- - Database
-   - `type`: database type (default: `"sqlite"`)
-   - `connection`: database connection string (default: `"./db.sqlite3"`)
- - Storage
-   - `type`: storage layer type (default: `"fs"`) - note that currently this is the only storage type implementation
-   - `root`: root directory of the filesystem storage (default: `"./static/data"`)
- - SMTP
-   - `host` (default `""`) - leave it blank to disable sending mails
-   - `port` (default: `25`)
-   - `username` (default: `""`)
-   - `password` (default: `""`)
-   - `sender` (default `"Omnom <omnom@127.0.0.1>"`)
-   - `tls` (default: `false`)
-   - `tls_allow_insecure` (default: `false`)
-   - `send_timeout` (default: `10`) - seconds
-   - `connection_timeout` (default: `5`) - seconds
+Configure Omnom by copying the [config.yml_sample](https://github.com/asciimoo/omnom/blob/master/config.yml_sample) sample configuration file to `config.yml` and editing it.
