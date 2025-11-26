@@ -1,6 +1,6 @@
 # Welcome to the Omnom wiki!
 
-Omnom is a webpage bookmarking and snapshotting service.
+Omnom is a web content preservation service.
 
 It consists of two parts; a multi-user [web application](https://github.com/asciimoo/omnom/wiki/Web-application) that accepts bookmarks and snapshots and a browser extension responsible for bookmark and snapshot creation.
 
