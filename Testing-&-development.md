@@ -21,5 +21,11 @@ Build
 build_css            - Build css files
 build_addon          - Build addon
 build_test_addon     - Build test addon
+build_addon_artifact - Build addon artifacts to distribute to addon stores
+build_addon_doc      - Build addon/js module documentation
+
+Other
+-----
+sync_translations    - Synchronize translations from weblate
 
 ```
