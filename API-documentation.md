@@ -3,17 +3,22 @@
 ## Endpoints
 
 - [Index `GET`](#index-get)
+- [Docs `GET`](#docs-get)
 - [Signup `GET`](#signup-get)
 - [Signup processor `POST`](#signup-processor-post)
 - [Login `GET`](#login-get)
 - [Login processor `POST`](#login-processor-post)
 - [Logout `GET`](#logout-get)
+- [Search `GET`](#search-get)
 - [Snapshots `GET`](#snapshots-get)
+- [Snapshot diff `GET`](#snapshot-diff-get)
+- [Snapshot diff side by side `GET`](#snapshot-diff-side-by-side-get)
 - [User `GET`](#user-get)
 - [Public bookmarks `GET`](#public-bookmarks-get)
 - [Snapshot `GET`](#snapshot-get)
 - [Download snapshot `GET`](#download-snapshot-get)
 - [Snapshot details `GET`](#snapshot-details-get)
+- [Page info `POST`](#page-info-post)
 - [Add bookmark `POST`](#add-bookmark-post)
 - [Add resource `POST`](#add-resource-post)
 - [Check bookmark `GET`](#check-bookmark-get)
@@ -32,18 +37,35 @@
 - [Create bookmark form `GET`](#create-bookmark-form-get)
 - [Create bookmark `POST`](#create-bookmark-post)
 - [My bookmarks `GET`](#my-bookmarks-get)
+- [Feeds `GET`](#feeds-get)
+- [Edit feed form `GET`](#edit-feed-form-get)
+- [Feed search `GET`](#feed-search-get)
+- [Edit feed `POST`](#edit-feed-post)
+- [Delete feed `POST`](#delete-feed-post)
+- [Archive items `POST`](#archive-items-post)
+- [Add feed `POST`](#add-feed-post)
 - [Edit bookmark `GET`](#edit-bookmark-get)
 - [Save bookmark `POST`](#save-bookmark-post)
 - [Delete snapshot `POST`](#delete-snapshot-post)
 - [Delete bookmark `POST`](#delete-bookmark-post)
 - [Add tag `POST`](#add-tag-post)
 - [Delete tag `POST`](#delete-tag-post)
+- [edit collection form `GET`](#edit-collection-form-get)
+- [save collection `POST`](#save-collection-post)
 
 ### Index `GET`
 
 `GET /`
 
 Landing page
+
+---
+
+### Docs `GET`
+
+`GET /docs/*page`
+
+Documentation & help
 
 ---
 
@@ -100,6 +122,20 @@ Destroys user session
 
 ---
 
+### Search `GET`
+
+`GET /search`
+
+Global search
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**q**|`string`|`false`|Search terms|
+
+---
+
 ### Snapshots `GET`
 
 `GET /snapshots`
@@ -111,6 +147,36 @@ Search in snapshots by URL
 |Name|Type|Required|Description|
 |----|----|--------|-----------|
 |**query**|`string`|`false`|Search term to filter snapshots|
+
+---
+
+### Snapshot diff `GET`
+
+`GET /snapshot_diff`
+
+Compare two snapshots and display the differences
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**s1**|`string`|`true`|ID of the first snapshot|
+|**s2**|`string`|`true`|ID of the second snapshot|
+
+---
+
+### Snapshot diff side by side `GET`
+
+`GET /snapshot_diff_side_by_side`
+
+Display two snapshots and their differences side by side
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**s1**|`string`|`true`|ID of the first snapshot|
+|**s2**|`string`|`true`|ID of the second snapshot|
 
 ---
 
@@ -183,6 +249,21 @@ View snapshot details and resources
 |Name|Type|Required|Description|
 |----|----|--------|-----------|
 |**sid**|`string`|`true`|Snapshot key|
+
+---
+
+### Page info `POST`
+
+`POST /page_info`
+
+View information about a given webpage - mainly used by the addon
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**token**|`string`|`true`|Extension token. It can be found on the profile page|
+|**text**|`string`|`false`|Page text. Returning all the matching tags if specified|
 
 ---
 
@@ -434,6 +515,117 @@ Displays bookmarks belongs to the current user with optional filters
 
 ---
 
+### Feeds `GET`
+
+`GET /feeds`
+
+List feeds
+
+#### Authentication required
+
+---
+
+### Edit feed form `GET`
+
+`GET /edit_feed`
+
+Edit feed form
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**id**|`string`|`true`|User feed ID|
+
+---
+
+### Feed search `GET`
+
+`GET /feed_search`
+
+Search for feed items
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**q**|`string`|`false`|Search Query|
+|**include_read_items**|`bool`|`false`|Include read items in the results|
+|**feed_id**|`int`|`false`|Limit search results to the specified feed|
+
+---
+
+### Edit feed `POST`
+
+`POST /edit_feed`
+
+Edit feed
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**id**|`string`|`true`|User feed ID|
+|**name**|`string`|`true`|User feed name|
+
+---
+
+### Delete feed `POST`
+
+`POST /delete_feed`
+
+Delete feed
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**id**|`string`|`true`|User feed ID|
+
+---
+
+### Archive items `POST`
+
+`POST /archive_items`
+
+Mark unread items as read
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**bids**|`string`|`false`|Comma separated list of bookmark IDs|
+|**fids**|`string`|`false`|Comma separated list of feed item IDs|
+
+---
+
+### Add feed `POST`
+
+`POST /add_feed`
+
+Add new feed
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**name**|`string`|`true`|Feed name|
+|**url**|`string`|`true`|Feed URL|
+
+---
+
 ### Edit bookmark `GET`
 
 `GET /edit_bookmark`
@@ -533,5 +725,37 @@ Delete tag's bookmark
 |----|----|--------|-----------|
 |**bid**|`int`|`true`|Bookmark ID|
 |**tid**|`int`|`true`|Tag ID|
+
+---
+
+### edit collection form `GET`
+
+`GET /edit_collection`
+
+View to create or edit collections
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**collection_id**|`int`|`false`|collection id|
+
+---
+
+### save collection `POST`
+
+`POST /edit_collection`
+
+Create or edit collections
+
+#### Authentication required
+
+#### Arguments
+
+|Name|Type|Required|Description|
+|----|----|--------|-----------|
+|**collection_id**|`int`|`false`|collection id|
 
 ---
